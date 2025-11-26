@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: linear-gradient(110deg, #1c0b19, #0a043a 42%, #011a2a);
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+/* body {
+  @apply bg-gray-50 text-gray-900;
+}
+
+.dark body {
+  @apply bg-gray-900 text-gray-100;
+} */
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+    -webkit-transform: translateY(100px);
+    -moz-transform: translateY(100px);
+    -ms-transform: translateY(100px);
+    -o-transform: translateY(100px);
+}
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(100px);
+    -webkit-transform: translateY(100px);
+    -moz-transform: translateY(100px);
+    -ms-transform: translateY(100px);
+    -o-transform: translateY(100px);
+}
+to {
+  opacity: 1;
+  transform: translateY(0);
+  -webkit-transform: translateY(0);
+  -moz-transform: translateY(0);
+  -ms-transform: translateY(0);
+  -o-transform: translateY(0);
+}
+}
+
+@keyframes fromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-100px);
+    -webkit-transform: translateY(-100px);
+    -moz-transform: translateY(-100px);
+    -ms-transform: translateY(-100px);
+    -o-transform: translateY(-100px);
+}
+to {
+  opacity: 1;
+  transform: translateY(0);
+  -webkit-transform: translateY(0);
+  -moz-transform: translateY(0);
+  -ms-transform: translateY(0);
+  -o-transform: translateY(0);
+}
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out;
+  -webkit-animation: fadeInUp 0.8s ease-out;
+}
+
+.auto-show {
+  animation: appear ease-out both;
+  -webkit-animation: appear ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+}
+
+.fade-from-top {
+  animation: fromTop 0.8s ease-out;
+  -webkit-animation: fromTop 0.8s ease-out;
+}
+
+/* Tech background elements */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 20% 80%, rgba(0, 125, 255, 0.1) 0%, transparent 50%),
+              radial-gradient(circle at 80% 20%, rgba(0, 125, 255, 0.1) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.bg-custom-gradient {
+  background: linear-gradient(110deg, #1c0b19, #0a043a 42%, #011a2a);
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.with-bullets p {
+  position: relative;
+  padding-left: 1.2em; 
+  text-indent: 0; 
+  margin: 0.4em 0; 
+}
+
+.with-bullets p::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
